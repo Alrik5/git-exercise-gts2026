@@ -1,0 +1,9 @@
+!.pixi/config.toml
+!data/metadata.tsv
+*.tmp
+.pixi/*
+.snakemake
+/answers.md
+/rnaseq_output/
+data/*
+results/

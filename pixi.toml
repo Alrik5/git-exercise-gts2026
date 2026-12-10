@@ -1,0 +1,31 @@
+[workspace]
+authors = ["Otoniel Maya <otto94@gmail.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "exercise"
+platforms = ["osx-64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+workflow = "snakemake --cores 2"
+workflow-dry-run = "snakemake --cores 2 --dry-run"
+
+[dependencies]
+python = "3.14.*"
+snakemake = ">=9.27.2,<10"
+fastqc = ">=0.12.1,<0.13"
+multiqc = ">=1.35,<2"
+salmon = ">=2.12.0,<3"
+kallisto = ">=0.52.0,<0.53"
+fastp = ">=1.3.6,<2"
+
+[feature.dev.tasks]
+format-check = "snakefmt --check Snakefile"
+
+[feature.dev.dependencies]
+python = "3.14.*"
+
+[feature.dev.pypi-dependencies]
+snakefmt = "==2.1.0"
+
+[environments]
+dev = { features = ["dev"], no-default-feature = true }

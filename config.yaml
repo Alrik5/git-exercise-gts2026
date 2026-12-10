@@ -1,0 +1,52 @@
+# RNA-seq workflow configuration
+
+# Sample information
+samples:
+  ERR458493: "https://osf.io/5daup/download"
+  ERR458494: "https://osf.io/8rvh5/download"
+  ERR458495: "https://osf.io/2wvn3/download"
+  ERR458500: "https://osf.io/xju4a/download"
+  ERR458501: "https://osf.io/nmqe6/download"
+  ERR458502: "https://osf.io/qfsze/download"
+
+# Reference genome information
+reference:
+  organism: "Saccharomyces_cerevisiae"
+  version: "R64-1-1"
+  release: "release-105"
+  type: "cdna"
+
+# Quality control parameters
+qc:
+  fastqc:
+    threads: 1
+    nogroup: true
+  fastp:
+    cut_front: true
+    cut_tail: true
+    cut_mean_quality: high
+    qualified_quality_phred: 2
+    unqualified_percent_limit: 40
+    length_required: 25
+
+# Mapping parameters
+mapping:
+  salmon:
+    threads: 4
+    libtype: "A"
+    seqbias: true
+    gcbias: true
+    validate_mappings: true
+  kallisto:
+    threads: 4
+    fragment_length: 200
+    fragment_std: 30
+    single: true
+
+# Output directories
+output:
+  raw: "00_raw"
+  qc: "01_qc"
+  mapping: "02_mapping"
+  results: "03_results"
+
