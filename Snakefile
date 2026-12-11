@@ -2,9 +2,7 @@ from pathlib import Path
 
 OUTPUT_DIR = "rnaseq_output"
 
-
 configfile: "config.yml"
-
 
 wd = str(Path.cwd() / OUTPUT_DIR)
 
@@ -22,7 +20,6 @@ rule all:
         expand(
             [
                 f"{wd}/{mapping_dir}/salmon/{{name}}_quant/quant.sf",
-                f"{wd}/{mapping_dir}/kallisto/{{name}}_quant/abundance.h5",
             ],
             name=SAMPLES,
         ),
@@ -133,52 +130,6 @@ rule download_yeast_ref:
     shell:
         """
         curl -L {params.full_url} -o {output}
-        """
-
-
-rule salmon_index:
-    input:
-        f"{wd}/{mapping_dir}/reference/Saccharomyces_cerevisiae.R64-1-1.cdna.all.fa.gz",
-    output:
-        directory(f"{wd}/{mapping_dir}/reference/salmon/salmon_index"),
-    shell:
-        """
-        salmon index --index {output} --transcripts {input}
-        """
-
-
-rule salmon_quantify:
-    input:
-        reads=f"{wd}/{qc_dir}/b_trimming/{{sample}}.trimmed.fastq.gz",
-        index_dir=f"{wd}/{mapping_dir}/reference/salmon/salmon_index",
-    output:
-        f"{wd}/{mapping_dir}/salmon/{{sample}}_quant/quant.sf",
-    threads: config["mapping"]["salmon"]["threads"]
-    params:
-        outdir=lambda wildcards: f"{wd}/{mapping_dir}/salmon/{wildcards.sample}_quant",
-        libtype=config["mapping"]["salmon"]["libtype"],
-    shell:
-        """
-        salmon quant \
-            -i {input.index_dir} \
-            --libType {params.libtype} \
-            -r {input.reads} \
-            -o {params.outdir} \
-            --threads {threads} \
-            --seqBias \
-            --gcBias \
-            --validateMappings
-        """
-
-
-rule kallisto_index:
-    input:
-        f"{wd}/{mapping_dir}/reference/Saccharomyces_cerevisiae.R64-1-1.cdna.all.fa.gz",
-    output:
-        f"{wd}/{mapping_dir}/reference/kallisto/kallisto_index",
-    shell:
-        """
-        kallisto index --index {output} {input}
         """
 
 
